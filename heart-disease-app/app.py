@@ -1,25 +1,28 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # ---------- Page setup ----------
-st.set_page_config(page_title="Heart Disease Risk Predictor", page_icon="â¤ï¸", layout="centered")
+st.set_page_config(page_title="Heart Disease Risk Predictor", page_icon="❤️", layout="centered")
 
-st.title("â¤ï¸ Heart Disease Risk Predictor")
+st.title("❤️ Heart Disease Risk Predictor")
 st.write(
     "This app uses a **Logistic Regression** model trained on the UCI Cleveland "
     "Heart Disease dataset to estimate the likelihood of heart disease based on "
     "clinical parameters."
 )
 st.caption(
-    "â ï¸ Educational project only â not a medical diagnostic tool. "
+    "⚠️ Educational project only — not a medical diagnostic tool. "
     "Always consult a qualified healthcare professional."
 )
 
 # ---------- Load model ----------
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "heart-disease-logreg-model.pkl")
+
 @st.cache_resource
 def load_model():
-    return joblib.load("heart-disease-logreg-model.pkl")
+    return joblib.load(MODEL_PATH)
 
 model = load_model()
 
@@ -115,9 +118,9 @@ if st.button("Predict", type="primary"):
 
     st.header("Result")
     if prediction == 1:
-        st.error(f"â ï¸ Higher likelihood of heart disease â predicted probability: **{proba:.1%}**")
+        st.error(f"⚠️ Higher likelihood of heart disease — predicted probability: **{proba:.1%}**")
     else:
-        st.success(f"â Lower likelihood of heart disease â predicted probability: **{proba:.1%}**")
+        st.success(f"✅ Lower likelihood of heart disease — predicted probability: **{proba:.1%}**")
 
     st.progress(float(proba))
 
@@ -125,5 +128,4 @@ if st.button("Predict", type="primary"):
         st.dataframe(input_df)
 
 st.divider()
-st.caption("Built with Streamlit Â· Model: scikit-learn LogisticRegression Â· Dataset: UCI Cleveland Heart Disease")
-
+st.caption("Built with Streamlit · Model: scikit-learn LogisticRegression · Dataset: UCI Cleveland Heart Disease")
